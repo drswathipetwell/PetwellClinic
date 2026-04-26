@@ -9,9 +9,9 @@ export const clinicInfo = {
   name: 'Petwell Clinic',
   subtitle: 'Trusted Care For Every Pet',
   tagline: 'Trusted care for your beloved companions',
-  phone: '+91 98765 43210',
-  whatsapp: '+919876543210',
-  email: 'care@petwellclinic.com',
+  phone: '+91 93900 59022',
+  whatsapp: '+919390059022',
+  email: 'drswathipetwell@gmail.com',
   address: 'Sanjay apartment, 24-88/51, Anandbagh, Moula Ali, Secunderabad, Telangana 500047',
   hours: {
     weekdays: '9:00 AM – 8:00 PM',
