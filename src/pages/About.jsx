@@ -68,9 +68,9 @@ export default function About() {
                 { val: '5,000+', label: 'Pets Treated' },
                 { val: '4.8', label: 'Google Rating' },
               ].map((stat, i) => (
-                <div key={i} className="text-center">
-                  <p className="text-3xl md:text-4xl font-black text-white">{stat.val}</p>
-                  <p className="text-[10px] md:text-xs font-bold text-white/70 uppercase tracking-[0.2em] mt-2">{stat.label}</p>
+                <div key={i} className="text-center px-2">
+                  <p className="text-3xl md:text-4xl font-black text-white leading-relaxed py-1">{stat.val}</p>
+                  <p className="text-[10px] md:text-xs font-bold text-white/70 uppercase tracking-[0.2em] mt-1">{stat.label}</p>
                 </div>
               ))}
             </div>

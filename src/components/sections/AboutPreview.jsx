@@ -136,15 +136,15 @@ export default function AboutPreview() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-                  className="relative text-center p-6 rounded-[2rem] bg-white border border-border-soft shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden group"
+                  className="relative text-center p-3 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] bg-white border border-border-soft shadow-sm hover:shadow-xl transition-all duration-500 group"
                 >
                   {/* Background Accent Blob */}
                   <div className={`absolute -top-4 -right-4 w-12 h-12 rounded-full blur-2xl opacity-20 transition-all duration-500 group-hover:scale-150 ${
                     i === 0 ? 'bg-primary' : i === 1 ? 'bg-secondary' : 'bg-sea-blue'
                   }`} />
                   
-                  <p className={`text-2xl sm:text-4xl font-black mb-1 bg-clip-text text-transparent bg-gradient-to-br ${
-                    i === 0 ? 'from-primary to-sea-blue' : i === 1 ? 'from-secondary to-primary' : 'from-sea-blue to-secondary'
+                  <p className={`text-3xl sm:text-4xl font-black mb-1 ${
+                    i === 0 ? 'text-primary' : i === 1 ? 'text-secondary' : 'text-[#3E707F]'
                   }`}>
                     <Counter value={stat.value} suffix={stat.suffix} />
                   </p>
