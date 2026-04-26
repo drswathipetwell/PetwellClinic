@@ -17,7 +17,7 @@ export default function Hero() {
           <img
             src="/images/hero-combined-wide.png"
             alt="Happy Clinic Pets"
-            className="w-full h-full object-cover object-[82%_77%] lg:object-[90%_45%] transition-all duration-700"
+            className="w-full h-full object-cover object-[80%_62%] lg:object-[90%_45%] transition-all duration-700"
           />
           {/* Very Subtle Vignette for Text Stability */}
           <div className="absolute inset-0 bg-gradient-to-r from-bg-blush/80 via-transparent to-transparent z-10 lg:hidden" />
@@ -76,6 +76,47 @@ export default function Hero() {
           >
             Call Clinic
           </Button>
+        </motion.div>
+      </div>
+
+      {/* Offer Marquee - Invisible Ticker */}
+      <div className="absolute bottom-0 left-0 right-0 z-20 bg-transparent backdrop-blur-sm border-t border-white/10 py-3 overflow-hidden whitespace-nowrap">
+        <motion.div
+          animate={{ x: [0, -1000] }}
+          transition={{
+            duration: 35,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="flex items-center gap-8 w-max px-12"
+        >
+          {[...Array(3)].map((_, i) => (
+            <div key={i} className="flex items-center gap-8 text-[11px] md:text-sm font-black uppercase tracking-widest text-primary">
+              <span className="flex items-center gap-3">
+                <span className="text-primary-dark font-black">₹399</span>
+                <span className="text-red-600 line-through text-[10px] opacity-80">₹599</span>
+                <span className="text-primary font-bold">Consult</span>
+                <span className="bg-secondary text-[8px] px-1.5 rounded-sm text-white font-black">33% OFF</span>
+              </span>
+              <span className="w-1 h-1 rounded-full bg-primary/20" />
+              <span className="flex items-center gap-3">
+                <span className="text-primary-dark font-black">₹899</span>
+                <span className="text-red-600 line-through text-[10px] opacity-80">₹1200</span>
+                <span className="text-primary font-bold">Grooming</span>
+                <span className="bg-secondary text-[8px] px-1.5 rounded-sm text-white font-black">25% OFF</span>
+              </span>
+              <span className="w-1 h-1 rounded-full bg-primary/20" />
+              <span className="flex items-center gap-3">
+                <span className="text-primary-dark font-black">₹1299</span>
+                <span className="text-red-600 line-through text-[10px] opacity-80">₹1800</span>
+                <span className="text-primary font-bold">Checkup</span>
+                <span className="bg-secondary text-[8px] px-1.5 rounded-sm text-white font-black">28% OFF</span>
+              </span>
+              <span className="w-1 h-1 rounded-full bg-primary/20" />
+              <span className="text-primary-dark font-black pr-4 tracking-tighter">BOOK NOW & SAVE</span>
+              <span className="w-1 h-1 rounded-full bg-primary/20" />
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>
