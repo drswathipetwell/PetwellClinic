@@ -39,9 +39,13 @@ export default function Navbar() {
       <div className="container-main">
         <nav className="flex items-center justify-between transition-all duration-500 h-14 md:h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 rounded-xl bg-secondary flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-              <PawPrint className="w-5 h-5 text-white" />
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-200">
+              <img 
+                src="/images/petwell_logo.jpeg" 
+                alt="Petwell Clinic Logo" 
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="flex flex-col leading-tight">
               <span className="text-lg font-bold text-text-dark font-[var(--font-heading)]">

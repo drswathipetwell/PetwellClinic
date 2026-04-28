@@ -42,9 +42,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center">
-                <PawPrint className="w-5 h-5 text-white" />
+            <Link to="/" className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 rounded-xl overflow-hidden bg-white">
+                <img 
+                  src="/images/petwell_logo.jpeg" 
+                  alt="Petwell Clinic Logo" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <span className="text-lg font-bold font-[var(--font-heading)]">
                 {clinicInfo.name}
