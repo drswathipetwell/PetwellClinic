@@ -26,9 +26,9 @@ function Counter({ value, suffix = '', duration = 2 }) {
 }
 
 const stats = [
-  { image: '/images/doodle-vaccination.png', label: 'Pets Protected', value: 1000, suffix: '+' },
-  { image: '/images/doodle-checkups.png', label: 'Healthy Consults', value: 5000, suffix: '+' },
-  { image: '/images/doodle-grooming.png', label: 'Happy Clients', value: 100, suffix: '%' },
+  { image: '/images/services/vaccination.png', label: 'Pets Protected', value: 1000, suffix: '+' },
+  { image: '/images/services/checkups.png', label: 'Healthy Consults', value: 5000, suffix: '+' },
+  { image: '/images/services/grooming.png', label: 'Happy Clients', value: 100, suffix: '%' },
 ];
 
 export default function AboutPreview() {
@@ -61,7 +61,7 @@ export default function AboutPreview() {
             {/* Main Image Container - Refined Size */}
             <div className="aspect-[3/4] max-w-[480px] mx-auto lg:mx-0 rounded-[3.5rem] overflow-hidden border-[10px] border-white shadow-2xl relative z-10 group">
               <img
-                src="/images/doctor-swathi.png"
+                src="/images/team/doctor-swathi.png"
                 alt="Dr. Swathi - Veterinary Surgeon at Petwell Clinic"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
@@ -74,7 +74,7 @@ export default function AboutPreview() {
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -bottom-4 -right-2 md:right-0 bg-white/90 backdrop-blur-md rounded-2xl px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-white/50 z-20 flex items-center gap-3 hover:shadow-lg transition-shadow"
+              className="absolute -bottom-4 -right-2 md:right-0 bg-white rounded-2xl px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.1)] border border-white/50 z-20 flex items-center gap-3 hover:shadow-lg transition-shadow"
             >
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-accent-light flex items-center justify-center shadow-inner shrink-0">
                 <Award className="w-5 h-5 text-white" />

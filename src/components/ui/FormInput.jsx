@@ -10,24 +10,30 @@ const FormInput = forwardRef(function FormInput(
     options,
     rows,
     className = '',
+    variant = 'light',
+    required = false,
     ...props
   },
   ref
 ) {
-  const baseInputClasses =
-    'w-full px-5 py-3.5 rounded-xl border bg-white text-text-dark text-[15px] placeholder:text-text-light focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all duration-200';
-  const errorClasses = error
-    ? 'border-primary ring-1 ring-primary/20'
-    : 'border-border-soft';
+  const inputVariants = {
+    light: 'bg-white border-border-soft text-text-dark placeholder:text-text-light focus:border-primary focus:ring-primary/20',
+    dark: 'bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-gold focus:ring-gold/20 backdrop-blur-md',
+  };
+
+  const baseInputClasses = `w-full px-5 py-4 rounded-2xl border text-[15px] focus:outline-none focus:ring-4 transition-all duration-300 ${inputVariants[variant]}`;
+  
+  const errorClasses = error ? '!border-red-500 !ring-red-500/20' : '';
 
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
       {label && (
         <label
           htmlFor={name}
-          className="text-sm font-medium text-text-dark"
+          className={`text-sm font-semibold mb-1 px-1 ${variant === 'dark' ? 'text-white/90' : 'text-text-dark'}`}
         >
           {label}
+          {required && <span className="text-red-500 ml-1">*</span>}
         </label>
       )}
 

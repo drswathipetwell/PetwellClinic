@@ -55,11 +55,10 @@ export default function Gallery() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${
-                  activeCategory === cat.id
+                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${activeCategory === cat.id
                     ? 'bg-primary text-white shadow-md'
                     : 'bg-white text-text-muted border border-border-soft hover:border-primary hover:text-primary'
-                }`}
+                  }`}
               >
                 {cat.label}
               </button>

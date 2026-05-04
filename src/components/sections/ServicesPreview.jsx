@@ -20,10 +20,10 @@ export default function ServicesPreview() {
     <section className="section-padding bg-white relative overflow-hidden">
       {/* Decorative Background Doodles to fill empty space */}
       <div className="absolute top-10 -right-20 w-64 h-64 opacity-5 pointer-events-none rotate-12">
-        <img src="/images/doodle-grooming.png" alt="" className="w-full h-full object-contain" />
+        <img src="/images/services/grooming.png" alt="" className="w-full h-full object-contain" />
       </div>
       <div className="absolute -bottom-20 -left-20 w-80 h-80 opacity-5 pointer-events-none -rotate-12">
-        <img src="/images/doodle-vaccination.png" alt="" className="w-full h-full object-contain" />
+        <img src="/images/services/vaccination.png" alt="" className="w-full h-full object-contain" />
       </div>
 
       <div className="container-main relative z-10">

@@ -45,7 +45,7 @@ export default function Footer() {
             <Link to="/" className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-xl overflow-hidden bg-white">
                 <img 
-                  src="/images/petwell_logo.jpeg" 
+                  src="/images/brand/logo.jpeg?v=2" 
                   alt="Petwell Clinic Logo" 
                   className="w-full h-full object-cover"
                 />
@@ -61,8 +61,6 @@ export default function Footer() {
             <div className="flex gap-3">
               {[
                 { icon: InstagramIcon, href: clinicInfo.social.instagram },
-                { icon: FacebookIcon, href: clinicInfo.social.facebook },
-                { icon: YoutubeIcon, href: clinicInfo.social.youtube },
               ].map(({ icon: Icon, href }, i) => (
                 <a
                   key={i}

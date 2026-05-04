@@ -10,8 +10,10 @@
   /* Brand Colors — Matching the provided image palette */
   --color-primary: #0F2F4B;
   /* Deep Navy Blue for buttons and headings */
-  --color-primary-dark: #081D2F;
+  --color-primary-dark: #051422;
   --color-primary-light: #1A3A5A;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F4DFA0;
   --color-secondary: #2D9C64;
   /* Vibrant Green from logo and labels */
   --color-secondary-light: #48B77E;
@@ -311,4 +313,15 @@ body {
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #0F2F4B;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }

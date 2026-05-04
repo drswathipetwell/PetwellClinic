@@ -3,7 +3,7 @@ import { motion, useSpring, useMotionValue } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 const variants = {
-  primary: 'bg-primary text-white shadow-md',
+  primary: 'bg-primary-dark text-white shadow-md hover:bg-primary transition-colors',
   secondary: 'bg-white text-primary border-2 border-primary',
   outline: 'bg-transparent text-primary border-2 border-border-soft',
   white: 'bg-white text-text-dark border border-border-soft',

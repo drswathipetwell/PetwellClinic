@@ -1,399 +1,166 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Check, 
-  Stethoscope, 
-  Scissors, 
-  Bath, 
-  Ear, 
-  Eye, 
-  Wind, 
-  Sparkles, 
-  Dog, 
-  Cat, 
-  Syringe,
-  Apple,
-  Footprints,
-  Rows4,
-  Slice
-} from 'lucide-react';
-import SectionHeading from '@/components/ui/SectionHeading';
+import { motion } from 'framer-motion';
+import { Check } from 'lucide-react';
 import Button from '@/components/ui/Button';
-
-const plans = [
-  {
-    id: 'general',
-    category: 'General',
-    icon: Stethoscope,
-    name: 'Doctor Consultation',
-    price: 399,
-    originalPrice: 599,
-    tag: 'Most Popular Choice',
-    description: 'Professional medical assessment for your pet\'s health and well-being.',
-    features: [
-      'Complete health assessment',
-      'Diet & nutrition advice',
-      'Vaccination guidance',
-      'Follow-up support',
-    ],
-  },
-  {
-    id: 'dog-full',
-    category: 'Dogs',
-    icon: Sparkles,
-    name: 'Full Care Package',
-    price: 1550,
-    originalPrice: 1999,
-    tag: 'Small Breeds',
-    description: 'Comprehensive grooming and hygiene maintenance for small paws.',
-    features: [
-      'Full Body Haircut',
-      'Bathing & Blow Dry',
-      'Nail Cutting',
-      'Ear & Eyes Cleaning',
-      'Combing & Styling',
-    ],
-  },
-  {
-    id: 'dog-haircut',
-    category: 'Dogs',
-    icon: Scissors,
-    name: 'Haircut Only',
-    price: 800,
-    originalPrice: 999,
-    tag: 'Small Breeds',
-    description: 'Professional styling and trimming to keep your pet looking sharp.',
-    features: [
-      'Full Body Haircut',
-      'Sanitary Trim',
-      'Basic Brush Out',
-      'Styling Consultation',
-    ],
-  },
-  {
-    id: 'dog-bath',
-    category: 'Dogs',
-    icon: Bath,
-    name: 'Bath & Care',
-    price: 700,
-    originalPrice: 899,
-    tag: 'Small Breeds',
-    description: 'Refreshing bath and basic hygiene for a clean and healthy pet.',
-    features: [
-      'Bathing & Blow Dry',
-      'Nail Cutting',
-      'Ear Cleaning',
-      'Eyes Cleaning',
-    ],
-  },
-  {
-    id: 'dog-full-long',
-    category: 'Dogs',
-    icon: Sparkles,
-    name: 'Full Care Package',
-    price: 2200,
-    originalPrice: 2800,
-    tag: 'Long Breeds',
-    description: 'Deluxe grooming experience tailored for long-coated breeds.',
-    features: [
-      'Full Body Haircut',
-      'Bathing & Blow Dry',
-      'Nail Cutting',
-      'Ear & Eyes Cleaning',
-      'Combing & Styling',
-    ],
-  },
-  {
-    id: 'dog-haircut-long',
-    category: 'Dogs',
-    icon: Scissors,
-    name: 'Haircut Only',
-    price: 1500,
-    originalPrice: 1800,
-    tag: 'Long Breeds',
-    description: 'Expert de-shedding and styling for long-coated companions.',
-    features: [
-      'Full Body Haircut',
-      'Matted Fur Treatment',
-      'Detailed Styling',
-      'De-shedding Support',
-    ],
-  },
-  {
-    id: 'dog-bath-long',
-    category: 'Dogs',
-    icon: Bath,
-    name: 'Bath & Care',
-    price: 1000,
-    originalPrice: 1250,
-    tag: 'Long Breeds',
-    description: 'Deep cleaning and maintenance for thick or long fur.',
-    features: [
-      'Bathing & Blow Dry',
-      'Nail Cutting',
-      'Ear Cleaning',
-      'Eyes Cleaning',
-    ],
-  },
-  {
-    id: 'cat-full',
-    category: 'Cats',
-    icon: Sparkles,
-    name: 'Full Package',
-    price: 1400,
-    originalPrice: 1800,
-    tag: 'Complete Feline Care',
-    description: 'Stress-free grooming session designed specifically for cats.',
-    features: [
-      'Bathing & Blow Dry',
-      'Nail Cutting',
-      'Full Body Hair Cut',
-      'Ear Cleaning',
-    ],
-  },
-  {
-    id: 'cat-bath',
-    category: 'Cats',
-    icon: Bath,
-    name: 'Cat Bathing',
-    price: 500,
-    originalPrice: 700,
-    tag: 'Gentle Bath',
-    description: 'Soothing bath with cat-safe shampoos and gentle handling.',
-    features: [
-      'Shampoo & Rinse',
-      'Blow Dry',
-      'Brushing',
-    ],
-  },
-  {
-    id: 'cat-grooming',
-    category: 'Cats',
-    icon: Scissors,
-    name: 'Grooming Only',
-    price: 600,
-    originalPrice: 800,
-    tag: 'Feline Styling',
-    description: 'Professional trim and styling for a sleek cat appearance.',
-    features: [
-      'Full Body Haircut',
-      'Sanitary Trim',
-      'Styling',
-    ],
-  },
-  {
-    id: 'cat-ear',
-    category: 'Cats',
-    icon: Ear,
-    name: 'Ear Cleaning',
-    price: 200,
-    originalPrice: 300,
-    tag: 'Quick Hygiene',
-    description: 'Gentle and thorough ear cleaning to prevent infections.',
-    features: [
-      'Deep Ear Cleaning',
-      'Gentle Wax Removal',
-    ],
-  },
-];
-
-const categories = [
-  { id: 'General', label: 'General Care', icon: Stethoscope },
-  { id: 'Dogs', label: 'Dog Grooming', icon: Dog },
-  { id: 'Cats', label: 'Cat Grooming', icon: Cat },
-];
-
-const getFeatureIcon = (feature) => {
-  const f = feature.toLowerCase();
-  if (f.includes('haircut') || f.includes('hair cut')) return Scissors;
-  if (f.includes('bath')) return Bath;
-  if (f.includes('nail')) return Slice;
-  if (f.includes('ear')) return Ear;
-  if (f.includes('eye')) return Eye;
-  if (f.includes('blow dry') || f.includes('dryer')) return Wind;
-  if (f.includes('comb')) return Rows4;
-  if (f.includes('assessment') || f.includes('doctor')) return Stethoscope;
-  if (f.includes('advice') || f.includes('nutrition')) return Apple;
-  if (f.includes('vaccination')) return Syringe;
-  return Check;
-};
 
 const serviceGroups = [
   {
     id: 'doctor',
-    title: 'Doctor Consultation',
-    image: '/images/pricing/consultation_v7.png',
-    description: 'Expert medical evaluation for your companion\'s holistic well-being.',
-    mainPrice: { label: 'Consultation Fee', price: 399, original: 599 },
-    features: ['Health Assessment', 'Nutritional Advice', 'Vaccination Check']
+    title: 'Consultation',
+    image: '/images/pricing/consultation.png',
+    description: 'Expert medical assessment for your companion\'s holistic well-being.',
+    price: 399,
+    originalPrice: 599,
+    features: ['HEALTH ASSESSMENT', 'NUTRITIONAL ADVICE', 'VACCINATION CHECK', 'DENTAL SCAN']
   },
   {
     id: 'small-dogs',
-    title: 'Small Breed Paws',
-    image: '/images/pricing/small-dog_v2.png',
-    description: 'Perfect Care for Small Paws!',
+    title: 'Small Breed',
+    image: '/images/pricing/small-dog.png',
+    description: 'Complete grooming and hygiene maintenance for small paws.',
+    price: 1550,
+    originalPrice: 1999,
     subServices: [
-      { name: 'Only Haircut', price: 800 },
-      { name: 'Bath + Nail + Ear + Blow Dry', price: 700 }
+      { name: 'Only Haircut', price: '800' },
+      { name: 'Bath + Nail + Ear', price: '700' }
     ],
-    mainPrice: { label: 'Total Package', price: 1550, original: 1999 },
-    features: ['Full Body Haircut', 'Bathing', 'Nail Cutting', 'Ear Cleaning', 'Eyes Cleaning', 'Blow Dry', 'Combing']
+    features: ['FULL GROOMING', 'BATHING', 'NAIL CUT', 'EAR CLEANING']
   },
   {
     id: 'long-dogs',
-    title: 'Long Breed Luxury',
-    image: '/images/pricing/Longbreeddogs.png',
-    description: 'Complete Care for Long Coats!',
+    title: 'Long Breed',
+    image: '/images/pricing/long-breed-new.png',
+    description: 'Deluxe grooming experience tailored for long-coated breeds.',
+    price: 2200,
+    originalPrice: 2800,
     subServices: [
-      { name: 'Only Haircut', price: 1500 },
-      { name: 'Bath + Nail + Ear + Blow Dry', price: 1000 }
+      { name: 'Only Haircut', price: '1500' },
+      { name: 'Bath + Nail + Ear', price: '1000' }
     ],
-    mainPrice: { label: 'Total Package', price: 2200, original: 2800 },
-    features: ['Full Body Haircut', 'Bathing', 'Nail Cutting', 'Ear Cleaning', 'Eyes Cleaning', 'Blow Dry', 'Combing']
+    features: ['FULL GROOMING', 'BATHING', 'NAIL CUT', 'EAR CLEANING']
   },
   {
     id: 'cats',
-    title: 'The Feline Experience',
+    title: 'Feline Care',
     image: '/images/pricing/cat.png',
-    description: 'Sophisticated grooming for independent spirits who demand excellence.',
+    description: 'Stress-free grooming session designed specifically for cats.',
+    price: 1400,
+    originalPrice: 1800,
     subServices: [
-      { name: 'Cat Bathing', price: 500 },
-      { name: 'Grooming', price: 600 },
-      { name: 'Cat Ear Cleaning (Only)', price: 200 }
+      { name: 'Cat Bathing', price: '500' },
+      { name: 'Grooming', price: '600' },
+      { name: 'Ear Cleaning', price: '200' }
     ],
-    mainPrice: { label: 'Full Package', price: 1400, original: 1800 },
-    features: ['Bathing', 'Blow Dry', 'Nail Cutting', 'Full Body Hair Cut', 'Ear Cleaning']
+    features: ['BATHING', 'NAIL CUT', 'HAIRCUT', 'EAR CLEANING']
   }
 ];
 
-export default function PricingPlans() {
+export default function PricingPlans({ isPage = false }) {
   return (
-    <section className="py-24 lg:py-40 bg-[#FAF9F7]">
+    <section className={`py-12 lg:py-24 bg-[#FAF9F7] ${isPage ? '!py-8' : ''}`}>
       <div className="container-main">
-        <div className="max-w-3xl mx-auto text-center mb-24">
-          <h2 className="text-5xl lg:text-7xl font-serif italic text-text-dark leading-tight mb-8">
-            The <span className="font-sans not-italic font-black text-primary">Care</span> Collection
-          </h2>
-          <div className="h-1 w-24 bg-primary mx-auto mb-8" />
-          <p className="text-xl text-text-muted font-medium italic">
-            "Clinical excellence meets boutique luxury."
-          </p>
-        </div>
+        {!isPage && (
+          <div className="max-w-3xl mx-auto text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-black text-[#081D2F] italic leading-tight mb-4">
+              The <span className="text-gold">Care</span> Collection
+            </h2>
+            <p className="text-base text-text-muted font-bold italic">
+              Professional excellence at affordable rates.
+            </p>
+          </div>
+        )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-          {serviceGroups.map((group, i) => (
-            <motion.div 
-              key={group.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: i * 0.1 }}
-              className="bg-white rounded-[4rem] border border-border-soft shadow-2xl overflow-hidden flex flex-col"
-            >
-              {/* Luxury Hero Image */}
-              <div className="relative aspect-[4/5] overflow-hidden border-b border-border-soft/50">
-                <img 
-                  src={group.image} 
-                  alt={group.title} 
-                  className={`w-full h-full transition-transform duration-1000 hover:scale-110 ${group.id === 'long-dogs' ? 'object-contain scale-[1.2]' : 'object-cover object-top'}`} 
-                />
-                <div className="absolute top-6 left-6">
-                  <span className="bg-white/90 backdrop-blur-md text-primary font-black text-[9px] uppercase tracking-[0.4em] px-4 py-1.5 rounded-full shadow-lg border border-primary/10">
-                    {group.id === 'doctor' ? 'Clinical' : 'Premium'}
-                  </span>
-                </div>
-              </div>
+        {/* Improved Legibility Modern Overlay Layout */}
+        <div className="relative">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-8 pb-12 px-4 -mx-4 no-scrollbar items-stretch">
+            {serviceGroups.map((group, i) => (
+              <motion.div
+                key={group.id}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="w-80 md:w-[360px] flex-shrink-0 snap-center bg-white rounded-[2.5rem] border border-border-soft shadow-xl overflow-hidden flex flex-col group"
+              >
+                {/* 1:1 Square Image Area */}
+                <div className="relative aspect-square overflow-hidden bg-[#081D2F]">
+                  <img
+                    src={group.image}
+                    alt={group.title}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  />
 
-              {/* Header Section */}
-              <div className="px-8 py-8 flex flex-col items-center text-center relative z-10">
-                <h3 className="text-3xl lg:text-4xl font-serif italic text-text-dark mb-2 leading-tight">
-                  {group.title}
-                </h3>
-                <p className="text-sm text-text-muted font-medium italic opacity-80">
-                  {group.description}
-                </p>
-              </div>
-
-              {/* Package Inclusions */}
-              <div className="px-8 mb-6">
-                <div className="bg-[#FAF9F7] rounded-[2rem] p-6 border border-border-soft/30">
-                  <span className="text-[10px] font-black text-primary uppercase tracking-[0.4em] block mb-6 text-center opacity-70">
-                    Package Includes:
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6">
-                    {group.features.map((feature, idx) => {
-                      const Icon = getFeatureIcon(feature);
-                      return (
-                        <div key={idx} className="flex items-center gap-4">
-                          <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm border border-border-soft/50">
-                            <Icon className="w-4 h-4 text-primary" />
-                          </div>
-                          <span className="text-[13px] font-black text-text-dark leading-tight uppercase tracking-wide">{feature}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              {/* Total Package Price Block */}
-              <div className="px-8 mb-6">
-                <div className="bg-primary text-white rounded-2xl p-5 flex items-center justify-between shadow-lg shadow-primary/10">
-                  <div className="flex flex-col">
-                    <span className="text-[9px] font-black uppercase tracking-[0.4em] opacity-70">
-                      Total Package
-                    </span>
-                    <div className="bg-emerald-500 text-white text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded mt-1 inline-block">
-                      Save ₹{group.mainPrice.original - group.mainPrice.price}
+                  {/* Glassmorphic Overlay with Larger Header Text */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6 pt-16">
+                    <h3 className="text-3xl font-black italic text-white leading-tight mb-2">
+                      {group.title}
+                    </h3>
+                    <div className="flex items-center justify-between">
+                      <span className="bg-[#6AB085] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg shadow-sm">
+                        SAVE ₹{group.originalPrice - group.price}
+                      </span>
+                      <div className="flex flex-col items-end">
+                        <span className="text-3xl font-black italic text-white leading-none">₹{group.price}/-</span>
+                        <span className="text-xs line-through decoration-red-500 decoration-2 text-white/40 font-bold mt-1">₹{group.originalPrice}/-</span>
+                      </div>
                     </div>
                   </div>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-black italic tracking-tighter">₹{group.mainPrice.price}/-</span>
-                    <span className="text-sm line-through text-red-200 decoration-red-500 decoration-1 font-bold">₹{group.mainPrice.original}</span>
-                  </div>
                 </div>
-              </div>
 
-              {/* Individual Services Grid */}
-              {group.subServices && (
-                <div className="px-8 pb-8 mt-auto">
-                  <div className="grid grid-cols-2 gap-3">
-                    {group.subServices.map((sub, idx) => (
-                      <div key={idx} className={`flex flex-col items-center text-center p-4 rounded-2xl border-2 transition-all hover:border-primary/30 hover:bg-primary/5 ${group.id === 'cats' && sub.name.includes('Only') ? 'col-span-full bg-secondary/5 border-secondary/10' : 'bg-white border-border-soft/50'}`}>
-                        <span className="text-[8px] font-black text-text-muted uppercase tracking-[0.2em] mb-1 leading-tight h-6 flex items-center">
-                          {sub.name}
-                        </span>
-                        <span className="text-xl font-black text-text-dark tracking-tighter">₹{sub.price}/-</span>
+                {/* Highly Readable Details Area */}
+                <div className="p-8 flex flex-col flex-1">
+                  <p className="text-sm text-text-muted font-bold italic opacity-80 mb-6 leading-relaxed">
+                    {group.description}
+                  </p>
+
+                  {/* Features List - Rebalanced Spacing */}
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-4">
+                      <div className="h-[1px] w-4 bg-[#D4AF37]" />
+                      <span className="text-[10px] font-black text-[#D4AF37] uppercase tracking-[0.2em]">Package Includes</span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-6 mb-10">
+                      {group.features.slice(0, 4).map((feature, idx) => (
+                        <div key={idx} className="flex items-start gap-3">
+                          <div className="w-5 h-5 rounded-full bg-[#2D9C64]/10 flex items-center justify-center shrink-0 mt-0.5">
+                            <Check className="w-3 h-3 text-[#2D9C64]" />
+                          </div>
+                          <span className="text-xs font-black text-[#081D2F] uppercase tracking-tight leading-snug">
+                            {feature}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Sub-Services Grid - Larger Fonts */}
+                  {group.subServices && (
+                    <div className="space-y-3 mb-8">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="h-[2px] flex-1 bg-border-soft/50" />
+                        <span className="text-[10px] font-black text-text-muted uppercase tracking-widest">A La Carte</span>
+                        <div className="h-[2px] flex-1 bg-border-soft/50" />
                       </div>
-                    ))}
+                      {group.subServices.map((sub, idx) => (
+                        <div key={idx} className="flex items-center justify-between p-4 rounded-2xl border border-border-soft bg-[#FAF9F7]/50 hover:bg-white hover:shadow-lg transition-all">
+                          <span className="text-xs font-black text-[#081D2F] uppercase tracking-tight">
+                            {sub.name}
+                          </span>
+                          <span className="text-lg font-black text-[#081D2F] italic">
+                            ₹{sub.price}/-
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="mt-auto">
+                    <Button to="/book" variant="primary" className="w-full !rounded-2xl !bg-[#081D2F] !py-6 text-sm font-black uppercase tracking-[0.2em] shadow-xl hover:-translate-y-1 transition-transform">
+                      BOOK NOW
+                    </Button>
                   </div>
-                  <Button to="/book" variant="primary" size="lg" className="w-full mt-6 !rounded-xl !py-4 text-sm shadow-xl">
-                    Book Now
-                  </Button>
                 </div>
-              )}
-
-              {group.id === 'doctor' && (
-                <div className="px-8 pb-8 mt-auto">
-                  <Button to="/book" variant="primary" size="lg" className="w-full !rounded-xl !py-4 text-sm shadow-xl">
-                    Schedule Consultation
-                  </Button>
-                </div>
-              )}
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Refined & Compact Footer CTA */}
-        <div className="mt-24 text-center max-w-2xl mx-auto">
-          <h4 className="text-3xl lg:text-4xl font-serif italic text-text-dark mb-4">A Higher Standard of Care</h4>
-          <p className="text-base text-text-muted font-medium italic mb-8">
-            Every companion deserves the absolute best. We provide clinical excellence with a boutique touch.
-          </p>
-          <div className="flex justify-center">
-            <Button to="/contact" variant="outline" size="lg" className="!px-16 !py-5">
-              Contact Us
-            </Button>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

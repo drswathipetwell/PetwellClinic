@@ -15,7 +15,7 @@ export default function Hero() {
           className="relative w-full h-full"
         >
           <img
-            src="/images/hero-combined-wide.png"
+            src="/images/hero/hero-main.png"
             alt="Happy Clinic Pets"
             className="w-full h-full object-cover object-[80%_62%] lg:object-[90%_45%] transition-all duration-700"
           />

@@ -56,7 +56,7 @@ export default function AutoBookingModal() {
                   <Calendar className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-text-dark">Book an Appointment</h2>
+                  <h2 className="text-2xl font-bold !text-gold">Book an Appointment</h2>
                   <p className="text-sm text-text-muted">Special Offer for New Patients!</p>
                 </div>
               </div>

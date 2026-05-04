@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
-import { PawPrint, CheckCircle, Send } from 'lucide-react';
+import { PawPrint, CheckCircle, Send, Calendar } from 'lucide-react';
 import FormInput from '@/components/ui/FormInput';
 import Button from '@/components/ui/Button';
 import { services } from '@/data/services';
@@ -94,7 +94,7 @@ export default function BookAppointment() {
       </Helmet>
 
       {/* Hero Banner */}
-      <section className="relative bg-gradient-to-br from-primary to-primary-dark pt-36 pb-16 md:pt-44 md:pb-20 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-primary to-primary-dark pt-32 pb-8 md:pt-36 md:pb-10 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <PawPrint className="absolute top-[20%] right-[10%] w-10 h-10 text-white/[0.05] rotate-12" />
         </div>
@@ -104,11 +104,11 @@ export default function BookAppointment() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold !text-gold mb-4">
               Book an Appointment
             </h1>
-            <p className="text-white/80 text-base md:text-lg max-w-xl mx-auto">
-              Schedule a visit for your pet — it only takes a minute.
+            <p className="text-white/80 text-base md:text-lg max-w-lg mx-auto leading-relaxed">
+              Experience compassionate care and expert medical attention. Fill out the form below to secure your pet's next visit.
             </p>
             <div className="mt-5 h-1 w-16 rounded-full bg-white/30 mx-auto" />
           </motion.div>
@@ -116,7 +116,7 @@ export default function BookAppointment() {
       </section>
 
       {/* Form Section */}
-      <section className="section-padding bg-bg-blush">
+      <section className="pb-20 pt-8 bg-bg-blush">
         <div className="container-main max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -134,7 +134,7 @@ export default function BookAppointment() {
                 <div className="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-5">
                   <CheckCircle className="w-8 h-8 text-green-500" />
                 </div>
-                <h2 className="text-2xl font-bold text-text-dark mb-3">
+                <h2 className="text-2xl font-bold !text-gold mb-3">
                   Appointment Requested!
                 </h2>
                 <p className="text-text-muted max-w-md mx-auto mb-6">
@@ -148,11 +148,14 @@ export default function BookAppointment() {
             ) : (
               /* Form */
               <>
-                <div className="mb-8">
-                  <h2 className="text-2xl font-bold text-text-dark mb-2">
+                <div className="mb-10 text-center">
+                  <div className="w-12 h-12 rounded-2xl bg-gold/10 flex items-center justify-center mx-auto mb-4">
+                    <Calendar className="w-6 h-6 text-gold" />
+                  </div>
+                  <h2 className="text-3xl font-black text-black mb-3 tracking-tight">
                     Schedule Your Visit
                   </h2>
-                  <p className="text-sm text-text-muted">
+                  <p className="text-[15px] text-text-muted max-w-md mx-auto">
                     Fill in the details below and we'll get back to you to
                     confirm your appointment time.
                   </p>
@@ -175,6 +178,7 @@ export default function BookAppointment() {
                       name="ownerName"
                       placeholder="Your full name"
                       error={errors.ownerName?.message}
+                      required
                       {...register('ownerName', {
                         required: 'Name is required',
                       })}
@@ -185,6 +189,7 @@ export default function BookAppointment() {
                       type="tel"
                       placeholder="+91 98765 43210"
                       error={errors.phone?.message}
+                      required
                       {...register('phone', {
                         required: 'Phone is required',
                       })}
@@ -197,6 +202,7 @@ export default function BookAppointment() {
                     type="email"
                     placeholder="your@email.com"
                     error={errors.email?.message}
+                    required
                     {...register('email', {
                       pattern: {
                         value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
@@ -205,12 +211,14 @@ export default function BookAppointment() {
                     })}
                   />
 
-                  {/* Pet Info */}
-                  <div className="pt-2 border-t border-border-soft">
-                    <p className="text-sm font-semibold text-text-dark mb-4 flex items-center gap-2">
-                      <PawPrint className="w-4 h-4 text-primary" /> Pet
-                      Information
-                    </p>
+                  {/* Pet Info Section */}
+                  <div className="pt-8 border-t border-border-soft mt-10 mb-6">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-primary/5 flex items-center justify-center">
+                        <PawPrint className="w-5 h-5 text-primary" />
+                      </div>
+                      <h3 className="text-lg font-bold text-text-dark">Pet Information</h3>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -219,6 +227,7 @@ export default function BookAppointment() {
                       name="petName"
                       placeholder="Your pet's name"
                       error={errors.petName?.message}
+                      required
                       {...register('petName', {
                         required: 'Pet name is required',
                       })}
@@ -230,6 +239,7 @@ export default function BookAppointment() {
                       placeholder="Select type"
                       options={petTypes}
                       error={errors.petType?.message}
+                      required
                       {...register('petType', {
                         required: 'Pet type is required',
                       })}
@@ -238,6 +248,7 @@ export default function BookAppointment() {
                       label="Pet Age"
                       name="petAge"
                       placeholder="e.g., 2 years"
+                      required
                       {...register('petAge')}
                     />
                   </div>
@@ -250,6 +261,7 @@ export default function BookAppointment() {
                     placeholder="Select a service"
                     options={serviceOptions}
                     error={errors.service?.message}
+                    required
                     {...register('service', {
                       required: 'Please select a service',
                     })}
@@ -261,6 +273,7 @@ export default function BookAppointment() {
                       name="preferredDate"
                       type="date"
                       error={errors.preferredDate?.message}
+                      required
                       {...register('preferredDate', {
                         required: 'Please select a date',
                       })}
@@ -272,6 +285,7 @@ export default function BookAppointment() {
                       placeholder="Select time"
                       options={timeSlots}
                       error={errors.preferredTime?.message}
+                      required
                       {...register('preferredTime', {
                         required: 'Please select a time',
                       })}
@@ -287,16 +301,19 @@ export default function BookAppointment() {
                     {...register('notes')}
                   />
 
-                  <div className="pt-2">
+                  <div className="pt-8">
                     <Button
                       type="submit"
                       size="lg"
-                      className="w-full sm:w-auto"
+                      className="w-full h-14 rounded-2xl text-base font-bold shadow-lg shadow-primary/10 transition-all hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0"
                       disabled={isSubmitting}
                       icon={Send}
                     >
                       {isSubmitting ? 'Submitting...' : 'Request Appointment'}
                     </Button>
+                    <p className="text-center text-xs text-text-light mt-4">
+                      By clicking above, you agree to our booking terms.
+                    </p>
                   </div>
                 </form>
               </>

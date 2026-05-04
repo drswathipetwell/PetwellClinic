@@ -61,7 +61,7 @@ export default function About() {
             <p className="text-white/90 text-lg md:text-2xl max-w-2xl mx-auto font-bold leading-relaxed mb-12">
               We are more than just a clinic. We are a sanctuary of healing where medical excellence meets genuine compassion.
             </p>
-            
+
             <div className="flex flex-wrap justify-center gap-8 md:gap-16 pt-10 border-t border-white/20">
               {[
                 { val: '10+', label: 'Years of Care' },
@@ -76,7 +76,7 @@ export default function About() {
             </div>
           </motion.div>
         </div>
-        
+
         {/* Subtle Background Pattern */}
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <PawPrint className="absolute -top-10 -right-10 w-96 h-96 text-white rotate-12" />
@@ -97,7 +97,7 @@ export default function About() {
             >
               <div className="aspect-[3/4] max-w-[440px] mx-auto rounded-[3rem] overflow-hidden border-4 border-white shadow-2xl">
                 <img
-                  src="/images/doctor-swathi.png"
+                  src="/images/team/doctor-swathi.png"
                   alt="Dr. Swathi"
                   className="w-full h-full object-cover"
                 />
@@ -167,9 +167,8 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className={`p-12 border-2 border-border-soft hover:border-primary/20 transition-all duration-500 hover:shadow-2xl h-full flex flex-col ${
-                  i % 2 === 0 ? 'rounded-tl-[80px] rounded-br-[80px]' : 'rounded-tr-[80px] rounded-bl-[80px]'
-                }`}
+                className={`p-12 border-2 border-border-soft hover:border-primary/20 transition-all duration-500 hover:shadow-2xl h-full flex flex-col ${i % 2 === 0 ? 'rounded-tl-[80px] rounded-br-[80px]' : 'rounded-tr-[80px] rounded-bl-[80px]'
+                  }`}
               >
                 <div className="w-16 h-16 rounded-2xl bg-bg-blush flex items-center justify-center mb-8">
                   <value.icon className="w-8 h-8 text-primary" />
@@ -192,7 +191,7 @@ export default function About() {
           <div className="bg-primary rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden shadow-2xl">
             {/* Background Glow */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/15 rounded-full blur-[100px] -mr-64 -mt-64" />
-            
+
             <div className="relative z-10 max-w-3xl mx-auto">
               <SectionHeading
                 badge="OUR COMMITMENT"

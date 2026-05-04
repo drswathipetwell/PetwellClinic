@@ -66,7 +66,7 @@ export default function WhyChooseUs() {
             subtitle="Six focused pillars of excellence that define every visit to our clinic."
             centered={true}
           />
-          <div className="mt-6 inline-flex items-center gap-2 bg-white/60 backdrop-blur-sm px-4 py-2 rounded-full border border-primary/10">
+          <div className="mt-6 inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-primary/10 shadow-sm">
             <PawPrint className="w-4 h-4 text-primary" />
             <p className="text-[11px] font-black text-text-muted uppercase tracking-widest leading-none">
               Trusted by 5,000+ Happy Pet Parents

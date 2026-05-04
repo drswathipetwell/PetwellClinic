@@ -1,6 +1,7 @@
 export const navigation = [
   { name: 'Home', path: '/' },
   { name: 'Services', path: '/services' },
+  { name: 'Pricing', path: '/pricing' },
   { name: 'About', path: '/about' },
   { name: 'Gallery', path: '/gallery' },
 ];
@@ -19,7 +20,7 @@ export const clinicInfo = {
     sunday: '10:00 AM – 2:00 PM (Emergency Only)',
   },
   social: {
-    instagram: '#',
+    instagram: 'https://www.instagram.com/petwell.clinic?igsh=eHoyNzg5YXd1a3dn',
     facebook: '#',
     youtube: '#',
   },
