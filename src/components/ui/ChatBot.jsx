@@ -55,7 +55,10 @@ const CHAT_FLOW = {
   }
 };
 
+import { useNavigate } from 'react-router-dom';
+
 export default function ChatBot({ isOpen, onClose }) {
+  const navigate = useNavigate();
   const [messages, setMessages] = useState([
     { id: 1, text: CHAT_FLOW.start.text, isBot: true }
   ]);
@@ -97,7 +100,10 @@ export default function ChatBot({ isOpen, onClose }) {
       } else if (['vaccination', 'skin', 'diagnosis_selected', 'vomiting_suggest', 'other_result'].includes(currentNode)) {
         if (option.includes('Book')) {
           customText = "Great choice! Redirecting you to our appointment booking page...";
-          setTimeout(() => { window.location.href = '/book'; }, 2000);
+          setTimeout(() => { 
+            onClose(); // Close the bot
+            navigate('/book'); // Use React Router for navigation
+          }, 1500);
           nextNode = currentNode;
         } else if (option === 'Back to Issue List') {
           nextNode = 'sick_issue';
