@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Check, ArrowRight } from 'lucide-react';
 import Button from '@/components/ui/Button';
 
@@ -78,23 +77,21 @@ const pricingPlans = [
 export default function PricingPlans({ isPage = false }) {
   return (
     <section className={`py-12 lg:py-24 bg-[#FAF9F7] ${isPage ? '!py-8' : ''}`}>
-      <div className="container-main px-4">
+      <div className="container-main px-0 md:px-4">
         {!isPage && (
-          <div className="max-w-3xl mx-auto text-center mb-16">
+          <div className="max-w-3xl mx-auto text-center mb-16 px-4">
             <h2 className="text-4xl lg:text-5xl font-black text-[#051422] italic leading-tight mb-4 uppercase tracking-tight">
               Pricing <span className="text-gold">&</span> Packages
             </h2>
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 items-stretch max-w-7xl mx-auto">
+        {/* Mobile Horizontal Scroll Container */}
+        <div className="flex lg:grid lg:grid-cols-4 gap-6 lg:gap-8 overflow-x-auto lg:overflow-x-visible pb-8 lg:pb-0 px-4 md:px-0 snap-x snap-mandatory scrollbar-hide items-stretch max-w-7xl mx-auto">
           {pricingPlans.map((plan) => (
-            <motion.div
+            <div
               key={plan.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className={`relative flex flex-col rounded-sm overflow-hidden transition-all duration-300 shadow-xl ${
+              className={`relative flex flex-col min-w-[280px] sm:min-w-[320px] lg:min-w-0 rounded-sm overflow-hidden transition-all duration-300 shadow-xl snap-center ${
                 plan.isPopular 
                   ? 'bg-[#051422] text-white lg:scale-105 z-10' 
                   : 'bg-white text-[#051422]'
@@ -172,7 +169,7 @@ export default function PricingPlans({ isPage = false }) {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
