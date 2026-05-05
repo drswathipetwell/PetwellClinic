@@ -6,7 +6,7 @@ import { clinicInfo } from '@/data/siteConfig';
 
 const CHAT_FLOW = {
   start: {
-    text: "Welcome to Petwell Clinic Helper. Is your pet sick today? 🐾",
+    text: "Welcome! I am Pettobot, your Petwell Clinic assistant. Is your pet sick today? 🐾",
     suggestions: ['Yes', 'No']
   },
   not_sick: {
@@ -139,7 +139,7 @@ export default function ChatBot({ isOpen, onClose }) {
                 <ShieldPlus size={24} />
               </div>
               <div>
-                <h3 className="font-bold text-lg">Petwell Care Bot</h3>
+                <h3 className="font-bold text-lg">Pettobot</h3>
                 <div className="flex items-center gap-1.5 text-[10px] opacity-70 uppercase tracking-wider font-bold">
                   <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
                   Health Assistant

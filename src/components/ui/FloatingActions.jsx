@@ -93,7 +93,7 @@ export default function FloatingActions() {
           </AnimatePresence>
           
           <span className="absolute right-full mr-3 bg-white text-text-dark text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-border-soft">
-            {isChatOpen ? 'Close Assistant' : 'Ask AI Assistant'}
+            {isChatOpen ? 'Close Assistant' : 'Ask Pettobot'}
           </span>
         </motion.button>
       </div>
