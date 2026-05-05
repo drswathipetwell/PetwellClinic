@@ -9,10 +9,10 @@ export default function Services() {
   return (
     <>
       <Helmet>
-        <title>Our Veterinary Services – Petwell Clinic</title>
+        <title>Best Veterinary Services & Pet Grooming in Malkajgiri, Hyderabad</title>
         <meta
           name="description"
-          content="Explore Petwell Clinic's comprehensive veterinary services including vaccination, checkups, surgery, grooming, diagnostics, and emergency pet care."
+          content="Explore top vet services at Petwell Clinic, Secunderabad: diagnostics, vaccinations, surgery, and grooming in Anandbagh, Malkajgiri, Hyderabad."
         />
       </Helmet>
 

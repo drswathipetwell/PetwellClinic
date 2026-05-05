@@ -16,10 +16,10 @@ export default function Gallery() {
   return (
     <>
       <Helmet>
-        <title>Gallery – Petwell Clinic</title>
+        <title>Petwell Clinic Gallery | Happy Pets in Malkajgiri, Hyderabad</title>
         <meta
           name="description"
-          content="Explore our photo gallery — see inside Petwell Clinic, our consultation rooms, happy pets, and grooming sessions. Experience our warm, modern facility."
+          content="View our gallery of happy pets and state-of-the-art veterinary facilities at Petwell Clinic, located in Anandbagh, Secunderabad."
         />
       </Helmet>
 

@@ -45,10 +45,10 @@ export default function Contact() {
   return (
     <>
       <Helmet>
-        <title>Contact Petwell Clinic – Get in Touch</title>
+        <title>Contact Petwell Clinic | Vet Clinic in Anandbagh, Malkajgiri, Hyderabad</title>
         <meta
           name="description"
-          content="Contact Petwell Clinic via phone, WhatsApp, or email. Visit our clinic or book an appointment online. We're always here for your pet."
+          content="Visit Petwell Clinic at Sanjay Apartment, Anandbagh, Moula Ali, Secunderabad. Call us to book the best veterinary care and grooming in Hyderabad."
         />
       </Helmet>
 

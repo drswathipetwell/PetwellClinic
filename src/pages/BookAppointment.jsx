@@ -86,10 +86,10 @@ export default function BookAppointment() {
   return (
     <>
       <Helmet>
-        <title>Book an Appointment – Petwell Clinic</title>
+        <title>Book Vet Appointment in Secunderabad | Petwell Clinic Hyderabad</title>
         <meta
           name="description"
-          content="Schedule a visit at Petwell Clinic. Book your pet's vaccination, checkup, grooming, or emergency care appointment online."
+          content="Schedule a visit with the best pet doctor in Malkajgiri, Anandbagh. Fast online booking for vet consultations, vaccinations, and grooming in Hyderabad."
         />
       </Helmet>
 

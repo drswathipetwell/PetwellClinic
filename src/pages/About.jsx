@@ -40,10 +40,10 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>About Petwell Clinic – Meet Dr. Swathi</title>
+        <title>About Petwell Clinic | Top Pet Doctor in Secunderabad & Hyderabad</title>
         <meta
           name="description"
-          content="Learn about Petwell Clinic and Dr. Swathi's compassionate approach to veterinary care. Discover our philosophy, values, and commitment to your pet's well-being."
+          content="Meet Dr. Swathi, leading pet doctor at Petwell Clinic in Anandbagh, Malkajgiri. Providing compassionate and expert veterinary care in Secunderabad and Hyderabad."
         />
       </Helmet>
 

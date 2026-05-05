@@ -6,15 +6,15 @@ export default function Pricing() {
   return (
     <>
       <Helmet>
-        <title>Pricing Plans – Petwell Clinic</title>
+        <title>Vet Clinic Pricing Hyderabad | Pet Grooming Cost Secunderabad</title>
         <meta
           name="description"
-          content="Affordable and transparent pricing for veterinary consultations, pet grooming, and diagnostic services at Petwell Clinic."
+          content="Transparent pricing for veterinary consultations and pet grooming at Petwell Clinic in Anandbagh, Malkajgiri, Hyderabad. Clear plans for every pet."
         />
       </Helmet>
 
-      <div className="pt-24 lg:pt-32">
-        <section className="py-16 bg-primary text-white text-center relative overflow-hidden">
+      <div className="bg-primary pt-20 lg:pt-24">
+        <section className="py-20 bg-primary text-white text-center relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
             <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-gold/30 blur-[120px] rounded-full" />
           </div>
@@ -22,11 +22,11 @@ export default function Pricing() {
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-black mb-6"
+              className="text-4xl md:text-5xl lg:text-7xl font-black mb-6 !text-white"
             >
               Transparent Pricing
             </motion.h1>
-            <p className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto">
+            <p className="text-white/80 text-lg md:text-xl max-w-2xl mx-auto font-medium">
               Premium clinical care shouldn't be a mystery. We provide clear, affordable plans for every pet's needs.
             </p>
           </div>

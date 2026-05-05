@@ -36,20 +36,18 @@ export default function Navbar() {
         }`}
     >
       <div className="container-main">
-        <nav className="flex items-center justify-between gap-8 transition-all duration-500 h-16 md:h-20">
+        <nav className="flex items-center justify-between gap-12 transition-all duration-500 h-16 md:h-20">
           
           {/* BLOCK 1: Logo + Clinic Name (Left-aligned) */}
           <div className="flex items-center justify-start shrink-0">
             <Link to="/" className="flex items-center gap-3 group whitespace-nowrap">
-              <div className="w-10 h-10 rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-200 shrink-0">
-                <img
-                  src="/images/brand/logo.jpeg?v=2"
-                  alt="Petwell Clinic Logo"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <img
+                src="/favicon/petwell-logo-optimized.png"
+                alt="Petwell Clinic Logo"
+                className="h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-200 shrink-0 drop-shadow-sm"
+              />
               <div className="flex flex-col leading-tight">
-                <span className="text-lg font-bold text-[#081D2F] font-[var(--font-heading)]">
+                <span className="text-lg font-bold text-[#051422] font-[var(--font-heading)]">
                   {clinicInfo.name}
                 </span>
               </div>
@@ -58,7 +56,7 @@ export default function Navbar() {
 
           {/* BLOCK 2: Navigation Links (Center-aligned) */}
           <div className="hidden lg:flex flex-1 items-center justify-center">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-5">
               {navigation.map((item) => {
                 const isActive = location.pathname === item.path;
                 return (
@@ -67,13 +65,13 @@ export default function Navbar() {
                     to={item.path}
                     className="relative px-5 py-2.5 text-[14px] font-bold transition-all duration-300 group whitespace-nowrap"
                   >
-                    <span className={`${isActive ? 'text-white' : 'text-[#081D2F]/70 group-hover:text-[#081D2F]'} relative z-10 transition-colors`}>
+                    <span className={`${isActive ? 'text-white' : 'text-[#051422]/70 group-hover:text-[#051422]'} relative z-10 transition-colors`}>
                       {item.name}
                     </span>
                     {isActive && (
                       <motion.div
                         layoutId="nav-active"
-                        className="absolute inset-0 bg-[#081D2F] rounded-full z-0 shadow-md"
+                        className="absolute inset-0 bg-[#051422] rounded-full z-0 shadow-md"
                         transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
                       />
                     )}
@@ -84,17 +82,17 @@ export default function Navbar() {
           </div>
 
           {/* BLOCK 3: Contact Info + Button (Right-aligned) */}
-          <div className="hidden lg:flex items-center justify-end gap-6 shrink-0">
+          <div className="hidden lg:flex items-center justify-end gap-10 shrink-0">
             <a
               href={`tel:${clinicInfo.phone.replace(/\s+/g, '')}`}
-              className="flex items-center gap-2 text-[14px] font-black text-[#081D2F] hover:text-primary transition-all group whitespace-nowrap"
+              className="flex items-center gap-2 text-[14px] font-black text-[#051422] hover:text-primary transition-all group whitespace-nowrap"
             >
-              <div className="w-9 h-9 rounded-full bg-[#081D2F]/5 flex items-center justify-center group-hover:bg-[#081D2F] group-hover:text-white transition-all">
+              <div className="w-9 h-9 rounded-full bg-[#051422]/5 flex items-center justify-center group-hover:bg-[#051422] group-hover:text-white transition-all">
                 <Phone className="w-4 h-4" />
               </div>
               <span>{clinicInfo.phone}</span>
             </a>
-            <Button to="/book" className="h-11 px-6 rounded-full shadow-lg hover:shadow-xl transition-all whitespace-nowrap text-[13px] font-black bg-[#081D2F] text-white hover:scale-105 border-none uppercase tracking-wider">
+            <Button to="/book" className="h-11 px-6 rounded-full shadow-lg hover:shadow-xl transition-all whitespace-nowrap text-[13px] font-black bg-[#051422] text-white hover:scale-105 border-none uppercase tracking-wider">
               Book Appointment
             </Button>
           </div>
@@ -103,7 +101,7 @@ export default function Navbar() {
           <div className="lg:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="w-11 h-11 flex items-center justify-center rounded-2xl text-[#081D2F] bg-[#081D2F]/5 hover:bg-[#081D2F]/10 transition-colors"
+              className="w-11 h-11 flex items-center justify-center rounded-2xl text-[#051422] bg-[#051422]/5 hover:bg-[#051422]/10 transition-colors"
               aria-label="Toggle menu"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

@@ -1,167 +1,179 @@
 import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import Button from '@/components/ui/Button';
 
-const serviceGroups = [
+const pricingPlans = [
   {
-    id: 'doctor',
-    title: 'Consultation',
-    image: '/images/pricing/consultation.png',
-    description: 'Expert medical assessment for your companion\'s holistic well-being.',
-    price: 399,
-    originalPrice: 599,
-    features: ['HEALTH ASSESSMENT', 'NUTRITIONAL ADVICE', 'VACCINATION CHECK', 'DENTAL SCAN']
+    id: 'consultation',
+    name: 'BASIC',
+    planName: 'CONSULTATION',
+    price: '399',
+    originalPrice: '599',
+    tagline: 'Expert Medical Checkup',
+    features: [
+      { label: 'Health Assessment', value: 'Complete' },
+      { label: 'Nutritional Advice', value: 'Included' },
+      { label: 'Vaccination Check', value: 'Included' },
+      { label: 'Dental Scan', value: 'Included' },
+      { label: 'Digital Rx', value: 'Provided' }
+    ],
+    buttonText: 'BOOK CONSULT'
   },
   {
-    id: 'small-dogs',
-    title: 'Small Breed',
-    image: '/images/pricing/small-dog.png',
-    description: 'Complete grooming and hygiene maintenance for small paws.',
-    price: 1550,
-    originalPrice: 1999,
-    subServices: [
-      { name: 'Only Haircut', price: '800' },
-      { name: 'Bath + Nail + Ear', price: '700' }
+    id: 'small-breed',
+    name: 'POPULAR',
+    planName: 'SMALL BREED',
+    price: '1550',
+    originalPrice: '1999',
+    tagline: 'Perfect Care for Small Paws',
+    isPopular: true,
+    features: [
+      { label: 'Full Body Haircut', value: 'Included' },
+      { label: 'Bathing', value: 'Included' },
+      { label: 'Nail Cutting', value: 'Included' },
+      { label: 'Ear Cleaning', value: 'Included' },
+      { label: 'Eyes Cleaning', value: 'Included' },
+      { label: 'Blow Dry', value: 'Included' },
+      { label: 'Combing', value: 'Included' }
     ],
-    features: ['FULL GROOMING', 'BATHING', 'NAIL CUT', 'EAR CLEANING']
+    buttonText: 'BOOK SMALL BREED'
   },
   {
-    id: 'long-dogs',
-    title: 'Long Breed',
-    image: '/images/pricing/long-breed-new.png',
-    description: 'Deluxe grooming experience tailored for long-coated breeds.',
-    price: 2200,
-    originalPrice: 2800,
-    subServices: [
-      { name: 'Only Haircut', price: '1500' },
-      { name: 'Bath + Nail + Ear', price: '1000' }
+    id: 'long-breed',
+    name: 'PREMIUM',
+    planName: 'LONG BREED',
+    price: '2200',
+    originalPrice: '2800',
+    tagline: 'Complete Care for Long Coats',
+    features: [
+      { label: 'Full Body Haircut', value: 'Included' },
+      { label: 'Bathing', value: 'Included' },
+      { label: 'Nail Cutting', value: 'Included' },
+      { label: 'Ear Cleaning', value: 'Included' },
+      { label: 'Eyes Cleaning', value: 'Included' },
+      { label: 'Blow Dry', value: 'Included' },
+      { label: 'Combing', value: 'Included' }
     ],
-    features: ['FULL GROOMING', 'BATHING', 'NAIL CUT', 'EAR CLEANING']
+    buttonText: 'BOOK LONG BREED'
   },
   {
-    id: 'cats',
-    title: 'Feline Care',
-    image: '/images/pricing/cat.png',
-    description: 'Stress-free grooming session designed specifically for cats.',
-    price: 1400,
-    originalPrice: 1800,
-    subServices: [
-      { name: 'Cat Bathing', price: '500' },
-      { name: 'Grooming', price: '600' },
-      { name: 'Ear Cleaning', price: '200' }
+    id: 'cat-grooming',
+    name: 'FELINE',
+    planName: 'CAT GROOMING',
+    price: '1400',
+    originalPrice: '1800',
+    tagline: 'Stress-free Grooming',
+    features: [
+      { label: 'Bathing', value: 'Included' },
+      { label: 'Blow Dry', value: 'Included' },
+      { label: 'Nail Cutting', value: 'Included' },
+      { label: 'Full Body Haircut', value: 'Included' },
+      { label: 'Ear Cleaning', value: 'Included' },
+      { label: 'Stress-free Session', value: 'Yes' }
     ],
-    features: ['BATHING', 'NAIL CUT', 'HAIRCUT', 'EAR CLEANING']
+    buttonText: 'BOOK CAT GROOM'
   }
 ];
 
 export default function PricingPlans({ isPage = false }) {
   return (
     <section className={`py-12 lg:py-24 bg-[#FAF9F7] ${isPage ? '!py-8' : ''}`}>
-      <div className="container-main">
+      <div className="container-main px-4">
         {!isPage && (
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-black text-[#081D2F] italic leading-tight mb-4">
-              The <span className="text-gold">Care</span> Collection
+            <h2 className="text-4xl lg:text-5xl font-black text-[#051422] italic leading-tight mb-4 uppercase tracking-tight">
+              Pricing <span className="text-gold">&</span> Packages
             </h2>
-            <p className="text-base text-text-muted font-bold italic">
-              Professional excellence at affordable rates.
-            </p>
           </div>
         )}
 
-        {/* Improved Legibility Modern Overlay Layout */}
-        <div className="relative">
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-8 pb-12 px-4 -mx-4 no-scrollbar items-stretch">
-            {serviceGroups.map((group, i) => (
-              <motion.div
-                key={group.id}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="w-80 md:w-[360px] flex-shrink-0 snap-center bg-white rounded-[2.5rem] border border-border-soft shadow-xl overflow-hidden flex flex-col group"
-              >
-                {/* 1:1 Square Image Area */}
-                <div className="relative aspect-square overflow-hidden bg-[#081D2F]">
-                  <img
-                    src={group.image}
-                    alt={group.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  {/* Glassmorphic Overlay with Larger Header Text */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6 pt-16">
-                    <h3 className="text-3xl font-black italic text-white leading-tight mb-2">
-                      {group.title}
-                    </h3>
-                    <div className="flex items-center justify-between">
-                      <span className="bg-[#6AB085] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg shadow-sm">
-                        SAVE ₹{group.originalPrice - group.price}
-                      </span>
-                      <div className="flex flex-col items-end">
-                        <span className="text-3xl font-black italic text-white leading-none">₹{group.price}/-</span>
-                        <span className="text-xs line-through decoration-red-500 decoration-2 text-white/40 font-bold mt-1">₹{group.originalPrice}/-</span>
-                      </div>
-                    </div>
-                  </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 items-stretch max-w-7xl mx-auto">
+          {pricingPlans.map((plan) => (
+            <motion.div
+              key={plan.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className={`relative flex flex-col rounded-sm overflow-hidden transition-all duration-300 shadow-xl ${
+                plan.isPopular 
+                  ? 'bg-[#051422] text-white lg:scale-105 z-10' 
+                  : 'bg-white text-[#051422]'
+              }`}
+            >
+              {plan.isPopular && (
+                <div className="bg-gold text-[#051422] text-center py-2 text-[10px] font-black uppercase tracking-[0.3em]">
+                  MOST POPULAR
                 </div>
+              )}
 
-                {/* Highly Readable Details Area */}
-                <div className="p-8 flex flex-col flex-1">
-                  <p className="text-sm text-text-muted font-bold italic opacity-80 mb-6 leading-relaxed">
-                    {group.description}
+              {/* Header Section */}
+              <div className={`p-8 border-b ${plan.isPopular ? 'border-white/10' : 'border-border-soft'}`}>
+                <div className="mb-6">
+                  <h3 className={`text-xl font-black tracking-tighter ${plan.isPopular ? 'text-white' : 'text-[#051422]'}`}>
+                    {plan.name}
+                  </h3>
+                  <p className={`text-[10px] font-black uppercase tracking-widest opacity-60`}>
+                    {plan.planName}
                   </p>
-
-                  {/* Features List - Rebalanced Spacing */}
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-4">
-                      <div className="h-[1px] w-4 bg-[#D4AF37]" />
-                      <span className="text-[10px] font-black text-[#D4AF37] uppercase tracking-[0.2em]">Package Includes</span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-6 mb-10">
-                      {group.features.slice(0, 4).map((feature, idx) => (
-                        <div key={idx} className="flex items-start gap-3">
-                          <div className="w-5 h-5 rounded-full bg-[#2D9C64]/10 flex items-center justify-center shrink-0 mt-0.5">
-                            <Check className="w-3 h-3 text-[#2D9C64]" />
-                          </div>
-                          <span className="text-xs font-black text-[#081D2F] uppercase tracking-tight leading-snug">
-                            {feature}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Sub-Services Grid - Larger Fonts */}
-                  {group.subServices && (
-                    <div className="space-y-3 mb-8">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="h-[2px] flex-1 bg-border-soft/50" />
-                        <span className="text-[10px] font-black text-text-muted uppercase tracking-widest">A La Carte</span>
-                        <div className="h-[2px] flex-1 bg-border-soft/50" />
-                      </div>
-                      {group.subServices.map((sub, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-4 rounded-2xl border border-border-soft bg-[#FAF9F7]/50 hover:bg-white hover:shadow-lg transition-all">
-                          <span className="text-xs font-black text-[#081D2F] uppercase tracking-tight">
-                            {sub.name}
-                          </span>
-                          <span className="text-lg font-black text-[#081D2F] italic">
-                            ₹{sub.price}/-
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="mt-auto">
-                    <Button to="/book" variant="primary" className="w-full !rounded-2xl !bg-[#081D2F] !py-6 text-sm font-black uppercase tracking-[0.2em] shadow-xl hover:-translate-y-1 transition-transform">
-                      BOOK NOW
-                    </Button>
-                  </div>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+
+                <div className="flex items-baseline gap-2 mb-2">
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-xl font-black">₹</span>
+                    <span className="text-4xl font-black tracking-tighter">{plan.price}</span>
+                  </div>
+                  <span className={`text-sm font-bold opacity-40 line-through decoration-red-500 decoration-[1px]`}>
+                    ₹{plan.originalPrice}
+                  </span>
+                </div>
+                
+                <div className="flex items-center gap-2">
+                  <div className="h-[2px] w-4 bg-gold" />
+                  <span className="text-[10px] font-black uppercase tracking-widest text-gold">
+                    {plan.tagline}
+                  </span>
+                </div>
+              </div>
+
+              {/* Features Section */}
+              <div className="p-8 flex-1 flex flex-col justify-between">
+                <div className="space-y-4 mb-8">
+                  {plan.features.map((feature, idx) => (
+                    <div key={idx} className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className={`w-4 h-4 rounded-sm flex items-center justify-center ${plan.isPopular ? 'bg-gold text-[#051422]' : 'bg-gold text-white'}`}>
+                          <Check className="w-2.5 h-2.5 stroke-[4]" />
+                        </div>
+                        <span className="text-[11px] font-black uppercase tracking-tight opacity-90">
+                          {feature.label}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-black uppercase tracking-tighter opacity-60 italic">
+                        {feature.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Skewed Button */}
+                <div className="mt-auto">
+                  <button
+                    onClick={() => window.location.href = '/book'}
+                    className={`w-full py-5 font-black uppercase tracking-[0.3em] text-[10px] relative group overflow-hidden transition-all ${
+                      plan.isPopular 
+                        ? 'bg-gold text-[#051422] hover:bg-white' 
+                        : 'bg-[#051422] text-white hover:bg-gold hover:text-[#051422]'
+                    }`}
+                    style={{ clipPath: 'polygon(5% 0, 100% 0, 95% 100%, 0% 100%)' }}
+                  >
+                    <span className="relative z-10 flex items-center justify-center gap-2">
+                      {plan.buttonText} <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

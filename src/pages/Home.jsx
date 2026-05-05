@@ -8,16 +8,17 @@ import GalleryPreview from '@/components/sections/GalleryPreview';
 import Testimonials from '@/components/sections/Testimonials';
 import BookingCTA from '@/components/sections/BookingCTA';
 import ContactPreview from '@/components/sections/ContactPreview';
+import LocalSEOSection from '@/components/sections/LocalSEOSection';
 import BrandBanner from '@/components/sections/BrandBanner';
 
 export default function Home() {
   return (
     <>
       <Helmet>
-        <title>Petwell Clinic – Trusted Care For Every Pet</title>
+        <title>Best Pet Veterinary Clinic in Hyderabad | Petwell Clinic Malkajgiri</title>
         <meta
           name="description"
-          content="Petwell Clinic provides trusted veterinary care for every pet. Professional diagnostics, grooming, and emergency support for your pets."
+          content="Petwell Clinic is a top-rated vet clinic in Anandbagh, Secunderabad. We offer expert pet care, diagnostics, and grooming in Hyderabad and Malkajgiri area."
         />
       </Helmet>
 
@@ -26,6 +27,7 @@ export default function Home() {
       <AboutPreview />
       <PricingPlans />
       <WhyChooseUs />
+      <LocalSEOSection />
       <GalleryPreview />
       <Testimonials />
       <BookingCTA />

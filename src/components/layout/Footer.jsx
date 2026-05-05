@@ -43,13 +43,11 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link to="/" className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl overflow-hidden bg-white">
-                <img 
-                  src="/images/brand/logo.jpeg?v=2" 
-                  alt="Petwell Clinic Logo" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <img 
+                src="/favicon/petwell-logo-optimized.png" 
+                alt="Petwell Clinic Logo" 
+                className="h-12 w-auto object-contain drop-shadow-sm"
+              />
               <span className="text-lg font-bold font-[var(--font-heading)]">
                 {clinicInfo.name}
               </span>

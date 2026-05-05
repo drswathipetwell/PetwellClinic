@@ -1,16 +1,53 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, ChevronDown, MessageCircle } from 'lucide-react';
+import { Bot, ChevronDown, MessageCircle, ArrowUp } from 'lucide-react';
 import { clinicInfo } from '@/data/siteConfig';
 import ChatBot from './ChatBot';
 
 export default function FloatingActions() {
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const whatsappUrl = `https://wa.me/${clinicInfo.whatsapp.replace(/\D/g, '')}`;
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 300);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    if (window.lenis) {
+      window.lenis.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <>
       <div className="fixed bottom-28 md:bottom-10 right-6 z-50 flex flex-col gap-4">
+        {/* Scroll to Top Button */}
+        <AnimatePresence>
+          {showScrollTop && (
+            <motion.button
+              initial={{ opacity: 0, scale: 0.8, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: 20 }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={scrollToTop}
+              className="w-12 h-12 md:w-14 md:h-14 bg-white text-[#081D2F] border border-border-soft rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:border-gold transition-all group relative"
+            >
+              <ArrowUp className="w-5 h-5 md:w-6 md:h-6" />
+              <span className="absolute right-full mr-3 bg-white text-text-dark text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-border-soft">
+                Scroll to Top
+              </span>
+            </motion.button>
+          )}
+        </AnimatePresence>
+
         {/* WhatsApp Button */}
         <motion.a
           href={whatsappUrl}

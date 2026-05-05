@@ -2,9 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico?v=3" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
-    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png?v=3" />
+    <!-- Google Analytics (GA4) Placeholder - Replace G-XXXXXXXXXX with your actual ID -->
+    <!-- 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+    <link rel="icon" type="image/png" href="/favicon/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,11 +26,89 @@
     <!-- Preload Hero Image for LCP Optimization -->
     <link rel="preload" as="image" href="/images/doctor-swathi.png" fetchpriority="high" />
 
-    <title>Petwell Clinic – Trusted Care For Every Pet</title>
-    <meta
-      name="description"
-      content="Petwell Clinic provides trusted veterinary care for every pet. Professional diagnostics, grooming, and emergency support for your beloved companions."
-    />
+    <!-- Advanced Local SEO Tags -->
+    <title>Best Pet Veterinary Clinic in Hyderabad | Petwell Clinic Secunderabad</title>
+    <meta name="description" content="Top-rated pet veterinary clinic in Anandbagh, Malkajgiri, Secunderabad. Petwell Clinic offers expert vet care, diagnostics, and grooming in Hyderabad." />
+    <meta name="keywords" content="best pet veterinary clinics in Hyderabad, top vet clinics in hyderabad, vet clinics in Malkajgiri, pet veterinary clinic Secunderabad, pet doctor Moula Ali, Anandbagh vet hospital, Petwell Clinic" />
+    <meta name="geo.region" content="IN-TG" />
+    <meta name="geo.placename" content="Hyderabad" />
+    <meta name="geo.position" content="17.4646;78.5372" /> <!-- Approximate coords for Moula Ali/Anandbagh -->
+    <meta name="ICBM" content="17.4646, 78.5372" />
+    
+    <link rel="canonical" href="https://thepetwellclinic.com/" />
+    <meta property="og:url" content="https://thepetwellclinic.com/" />
+    <meta property="og:title" content="Petwell Clinic | Top Pet Vet Clinic in Hyderabad & Secunderabad" />
+    <meta property="og:description" content="Premium pet veterinary care in Malkajgiri, Anandbagh, Secunderabad. Trust Petwell Clinic for grooming, diagnostics, and expert pet treatments." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://thepetwellclinic.com/images/doctor-swathi.png" />
+    <meta property="og:site_name" content="Petwell Clinic" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Best Pet Veterinary Clinic in Hyderabad | Petwell Clinic" />
+    <meta name="twitter:description" content="Top-rated pet veterinary clinic in Anandbagh, Malkajgiri, Secunderabad. We offer expert vet care, diagnostics, and grooming in Hyderabad." />
+    
+    <!-- JSON-LD Structured Data for LocalBusiness and Sitelinks -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://thepetwellclinic.com/#website",
+          "url": "https://thepetwellclinic.com/",
+          "name": "Petwell Clinic",
+          "description": "Top-rated pet veterinary clinic in Hyderabad and Secunderabad.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://thepetwellclinic.com/search?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "VeterinaryCare",
+          "@id": "https://thepetwellclinic.com/#clinic",
+          "name": "Petwell Clinic",
+          "url": "https://thepetwellclinic.com/",
+          "logo": "https://thepetwellclinic.com/favicon/apple-touch-icon.png",
+          "image": "https://thepetwellclinic.com/images/doctor-swathi.png",
+          "description": "Petwell Clinic is a premier pet veterinary clinic located in Anandbagh, Secunderabad, serving Malkajgiri and the greater Hyderabad area. We provide expert diagnostics, vaccinations, surgeries, and pet grooming.",
+          "telephone": "+91 93900 59022",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Sanjay apartment, 24-88/51, Anandbagh, Moula Ali",
+            "addressLocality": "Secunderabad",
+            "addressRegion": "Telangana",
+            "postalCode": "500047",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 17.4646,
+            "longitude": 78.5372
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+              "opens": "09:00",
+              "closes": "21:00"
+            }
+          ],
+          "priceRange": "₹₹",
+          "areaServed": [
+            "Hyderabad",
+            "Secunderabad",
+            "Malkajgiri",
+            "Anandbagh",
+            "Moula Ali"
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -8,10 +8,10 @@
 
 @theme {
   /* Brand Colors — Matching the provided image palette */
-  --color-primary: #0F2F4B;
-  /* Deep Navy Blue for buttons and headings */
-  --color-primary-dark: #051422;
-  --color-primary-light: #1A3A5A;
+  --color-primary: #051422;
+  /* Dark Executive Navy for buttons and headings */
+  --color-primary-dark: #02080d;
+  --color-primary-light: #0F2F4B;
   --color-gold: #D4AF37;
   --color-gold-light: #F4DFA0;
   --color-secondary: #2D9C64;
@@ -30,7 +30,7 @@
   --color-bg-blue-soft: #E8F4F0;
 
   /* Text — Navy-tinted for brand cohesion */
-  --color-text-dark: #0C2338;
+  --color-text-dark: #051422;
   /* Rich navy instead of gray */
   --color-text-muted: #475E75;
   /* Muted navy-gray */

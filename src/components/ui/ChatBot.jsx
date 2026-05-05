@@ -1,132 +1,126 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, X, MessageSquare, Phone, Calendar, ShieldPlus, ArrowRight, RotateCcw, ChevronDown } from 'lucide-react';
+import { Send, X, MessageSquare, Phone, Calendar, ShieldPlus, ArrowRight, RotateCcw, ChevronDown, Store, ShoppingBag, Stethoscope, Activity, Thermometer, Syringe } from 'lucide-react';
 import ChatMessage from './ChatMessage';
 import { clinicInfo } from '@/data/siteConfig';
 
-const MAIN_MENU = ['Book Appointment', 'Our Services', 'Meet Dr. Swathi', 'Emergency Info'];
+const CHAT_FLOW = {
+  start: {
+    text: "Welcome to Petwell Clinic Helper. Is your pet sick today? 🐾",
+    suggestions: ['Yes', 'No']
+  },
+  not_sick: {
+    text: "No problem! We have a great selection of pet supplies and wellness products available at our clinic. How can we help you today?",
+    suggestions: ['Visit Store', 'Buy Pet Products', 'Back to Start']
+  },
+  sick_issue: {
+    text: "I'm sorry to hear that. What is the issue your pet is facing?",
+    suggestions: ['Vaccination', 'Skin Infection', 'Diagnosis', 'Vomiting / Diarrhea', 'Surgeries / Other']
+  },
+  vaccination: {
+    text: "Vaccinations are essential for your pet's long-term health. We can schedule a professional vaccination for your pet right away.",
+    suggestions: ['Book Appointment', 'Back to Issue List']
+  },
+  skin: {
+    text: "Skin infections can be uncomfortable. We suggest a primary soothing treatment and a gentle antiseptic wash. Would you like to book an appointment for a specialist checkup?",
+    suggestions: ['Book Appointment', 'Back to Issue List']
+  },
+  diagnosis: {
+    text: "We provide comprehensive diagnostic testing to find the root cause of health issues. Which test is required?",
+    suggestions: ['Blood Test', 'USG (Ultrasound)', 'X-ray', 'Cytology', 'Back to Issue List']
+  },
+  diagnosis_selected: {
+    text: "Understood. Our state-of-the-art diagnostic equipment will help us provide the best care for your pet. Let's schedule this test.",
+    suggestions: ['Book Appointment', 'Back to Issue List']
+  },
+  vomiting_duration: {
+    text: "Vomiting or Diarrhea can be serious. How long has this been occurring?",
+    suggestions: ['Less than 24 Hours', 'More than 24 Hours']
+  },
+  vomiting_vax: {
+    text: "Is your pet up to date with their vaccinations?",
+    suggestions: ['Yes, Up to date', 'No / Overdue']
+  },
+  vomiting_suggest: {
+    text: "Please keep your pet hydrated. We suggest immediate treatment to prevent dehydration and manage the symptoms. We recommend booking an appointment immediately.",
+    suggestions: ['Book Appointment', 'Back to Issue List']
+  },
+  other_ask: {
+    text: "What specific health problem is your pet experiencing?",
+    suggestions: ['Surgery Inquiry', 'Chronic Issue', 'Other Health Concern', 'Back to Issue List']
+  },
+  other_result: {
+    text: "For surgeries and complex health issues, a physical checkup is mandatory to ensure the safety and best treatment path for your pet.",
+    suggestions: ['Book Physical Checkup', 'Back to Issue List']
+  }
+};
 
 export default function ChatBot({ isOpen, onClose }) {
   const [messages, setMessages] = useState([
-    { id: 1, text: "Welcome to Petwell Clinic. I'm here to ensure you and your pet have a seamless experience. How can I assist you today?", isBot: true }
+    { id: 1, text: CHAT_FLOW.start.text, isBot: true }
   ]);
-  const [input, setInput] = useState('');
+  const [currentNode, setCurrentNode] = useState('start');
   const [isTyping, setIsTyping] = useState(false);
-  const [context, setContext] = useState(null);
-  const [suggestions, setSuggestions] = useState(MAIN_MENU);
   const scrollRef = useRef(null);
 
   useEffect(() => {
     if (scrollRef.current) {
-      const scrollContainer = scrollRef.current;
-      requestAnimationFrame(() => {
-        const { scrollHeight, clientHeight, scrollTop } = scrollContainer;
-        const isNearBottom = scrollHeight - clientHeight - scrollTop < 150;
-        if (isNearBottom || messages.length <= 2) {
-          scrollContainer.scrollTo({ top: scrollHeight - clientHeight, behavior: 'smooth' });
-        }
-      });
+      scrollRef.current.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
     }
   }, [messages, isTyping]);
 
-  const handleSend = async (text) => {
-    const userMessage = text || input;
-    if (!userMessage.trim()) return;
-
-    if (!text) setInput('');
-    setMessages(prev => [...prev, { id: Date.now(), text: userMessage, isBot: false }]);
-    
+  const handleAction = (option) => {
+    setMessages(prev => [...prev, { id: Date.now(), text: option, isBot: false }]);
     setIsTyping(true);
-    setSuggestions([]); 
-    
+
     setTimeout(() => {
-      const result = getSmartResponse(userMessage);
-      setMessages(prev => [...prev, { id: Date.now() + 1, text: result.text, isBot: true }]);
-      setSuggestions(result.suggestions);
-      setContext(result.newContext);
+      let nextNode = 'start';
+      let customText = "";
+
+      // Logic for state transitions based on options
+      if (currentNode === 'start') {
+        nextNode = option === 'Yes' ? 'sick_issue' : 'not_sick';
+      } else if (currentNode === 'not_sick') {
+        if (option === 'Back to Start') nextNode = 'start';
+        else {
+          customText = option === 'Visit Store' 
+            ? "We are located at Anandbagh, Secunderabad. Come visit us for premium pet care!" 
+            : "We stock premium pet food, supplements, and grooming tools. Visit our clinic to see our full range.";
+          nextNode = 'not_sick'; // Stay on node but show different text
+        }
+      } else if (currentNode === 'sick_issue') {
+        if (option === 'Vaccination') nextNode = 'vaccination';
+        else if (option === 'Skin Infection') nextNode = 'skin';
+        else if (option === 'Diagnosis') nextNode = 'diagnosis';
+        else if (option === 'Vomiting / Diarrhea') nextNode = 'vomiting_duration';
+        else if (option === 'Surgeries / Other') nextNode = 'other_ask';
+      } else if (['vaccination', 'skin', 'diagnosis_selected', 'vomiting_suggest', 'other_result'].includes(currentNode)) {
+        if (option.includes('Book')) {
+          customText = "Great choice! Redirecting you to our appointment booking page...";
+          setTimeout(() => { window.location.href = '/book'; }, 2000);
+          nextNode = currentNode;
+        } else if (option === 'Back to Issue List') {
+          nextNode = 'sick_issue';
+        }
+      } else if (currentNode === 'diagnosis') {
+        nextNode = option === 'Back to Issue List' ? 'sick_issue' : 'diagnosis_selected';
+      } else if (currentNode === 'vomiting_duration') {
+        nextNode = 'vomiting_vax';
+      } else if (currentNode === 'vomiting_vax') {
+        nextNode = 'vomiting_suggest';
+      } else if (currentNode === 'other_ask') {
+        nextNode = option === 'Back to Issue List' ? 'sick_issue' : 'other_result';
+      }
+
+      const response = CHAT_FLOW[nextNode];
+      setMessages(prev => [...prev, { 
+        id: Date.now() + 1, 
+        text: customText || response.text, 
+        isBot: true 
+      }]);
+      setCurrentNode(nextNode);
       setIsTyping(false);
-    }, 900);
-  };
-
-  const getSmartResponse = (query) => {
-    const q = query.toLowerCase().trim();
-    
-    // Global "Back to Menu"
-    if (q.includes('menu') || q.includes('back')) {
-      return {
-        text: "Returning to the main menu. What would you like to explore next?",
-        suggestions: MAIN_MENU,
-        newContext: null
-      };
-    }
-
-    // Contextual Flows
-    if (context === 'booking_flow') {
-      if (q.includes('yes') || q.includes('how')) {
-        return {
-          text: "Simply fill out our online form with your pet's details. Once submitted, our team will reach out via Phone or WhatsApp to finalize your slot. Would you like to go there now?",
-          suggestions: ['Go to Booking', 'Main Menu'],
-          newContext: null
-        };
-      }
-    }
-
-    if (context === 'services_flow') {
-      if (q.includes('surgery')) {
-        return {
-          text: "Safe, expert surgery is one of our specialities. From routine spaying to complex procedures, we prioritize recovery and pain management. Shall I tell you about Dr. Swathi's qualifications?",
-          suggestions: ['Meet Dr. Swathi', 'Main Menu'],
-          newContext: null
-        };
-      }
-    }
-
-    // Main Intents
-    if (q.includes('book') || q.includes('appointment')) {
-      return {
-        text: `We'd love to welcome your pet. We offer slots from 9 AM to 7 PM. Shall I explain our quick 2-step booking process?`,
-        suggestions: ['Yes, Explain', 'Opening Hours', 'Main Menu'],
-        newContext: 'booking_flow'
-      };
-    }
-
-    if (q.includes('service') || q.includes('what you do')) {
-      return {
-        text: "We provide comprehensive care including vaccinations, digital X-rays, non-invasive ultrasound, and professional grooming. Any specific area you're interested in?",
-        suggestions: ['Surgery Support', 'Grooming', 'Diagnostics', 'Main Menu'],
-        newContext: 'services_flow'
-      };
-    }
-
-    if (q.includes('swathi') || q.includes('doctor') || q.includes('who')) {
-      return {
-        text: "Dr. Swathi is our lead veterinarian, dedicated to combining medical excellence with a compassionate touch. She treats every patient like family.",
-        suggestions: ['Our Philosophy', 'Book Visit', 'Main Menu'],
-        newContext: null
-      }
-    }
-
-    if (q.includes('emergency')) {
-      return {
-        text: `🚨 URGENT: If your pet needs immediate help, call ${clinicInfo.phone} now. We provide rapid stabilization for trauma. Note: Sundays are Emergency-Only.`,
-        suggestions: ['Call Clinic', 'Get Directions', 'Main Menu'],
-        newContext: null
-      };
-    }
-
-    if (q.includes('hour') || q.includes('when')) {
-      return {
-        text: `We are open Weekdays (${clinicInfo.hours.weekdays}) and Saturdays (${clinicInfo.hours.saturday}). Sundays are for emergencies only. Do you have a preferred time in mind?`,
-        suggestions: ['Book Appointment', 'Main Menu'],
-        newContext: null
-      }
-    }
-
-    return {
-      text: "I want to be as helpful as possible. Please select an option below or ask about our services, booking, or clinic hours.",
-      suggestions: MAIN_MENU,
-      newContext: null
-    };
+    }, 800);
   };
 
   return (
@@ -136,7 +130,7 @@ export default function ChatBot({ isOpen, onClose }) {
           initial={{ opacity: 0, y: 30, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 30, scale: 0.95 }}
-          className="fixed bottom-24 right-6 w-[400px] max-w-[calc(100vw-40px)] h-[600px] max-h-[calc(100vh-120px)] bg-white rounded-3xl shadow-2xl border border-border-soft flex flex-col z-[60] overflow-hidden"
+          className="fixed bottom-24 right-6 w-[400px] max-w-[calc(100vw-40px)] h-[550px] max-h-[calc(100vh-120px)] bg-white rounded-3xl shadow-2xl border border-border-soft flex flex-col z-[60] overflow-hidden"
         >
           {/* Header */}
           <div className="bg-primary px-6 py-5 text-white flex items-center justify-between shrink-0">
@@ -145,10 +139,10 @@ export default function ChatBot({ isOpen, onClose }) {
                 <ShieldPlus size={24} />
               </div>
               <div>
-                <h3 className="font-bold text-lg">Petwell Helper</h3>
+                <h3 className="font-bold text-lg">Petwell Care Bot</h3>
                 <div className="flex items-center gap-1.5 text-[10px] opacity-70 uppercase tracking-wider font-bold">
                   <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
-                  Live Assistant
+                  Health Assistant
                 </div>
               </div>
             </div>
@@ -160,9 +154,7 @@ export default function ChatBot({ isOpen, onClose }) {
           {/* Messages */}
           <div 
             ref={scrollRef}
-            data-lenis-prevent
-            className="flex-1 overflow-y-auto overflow-x-hidden p-6 space-y-4 custom-scrollbar bg-gray-50/20"
-            style={{ overscrollBehavior: 'contain' }}
+            className="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50/20"
           >
             {messages.map((msg) => (
               <ChatMessage key={msg.id} message={msg.text} isBot={msg.isBot} />
@@ -176,50 +168,25 @@ export default function ChatBot({ isOpen, onClose }) {
             )}
           </div>
 
-          {/* Compact Suggestions */}
-          <AnimatePresence>
-            {suggestions.length > 0 && (
-              <motion.div 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                data-lenis-prevent
-                className="px-6 py-3 flex flex-wrap gap-2 border-t border-border-soft bg-white shrink-0"
-              >
-                {suggestions.map((option) => (
-                  <button
-                    key={option}
-                    onClick={() => handleSend(option)}
-                    className="bg-primary/5 hover:bg-primary border border-primary/20 hover:border-primary px-3 py-1.5 rounded-full text-[12px] font-semibold text-primary hover:text-white transition-all active:scale-95 flex items-center gap-1.5 group"
-                  >
-                    {option === 'Main Menu' && <RotateCcw size={12} />}
-                    {option}
-                  </button>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Input */}
-          <div className="p-4 bg-white border-t border-border-soft shrink-0">
-            <form 
-              onSubmit={(e) => { e.preventDefault(); handleSend(); }}
-              className="flex items-center gap-2 bg-gray-50 rounded-xl p-1.5 border border-transparent focus-within:border-primary/20 transition-all"
-            >
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask a question..."
-                className="flex-1 bg-transparent border-none outline-none focus:ring-0 text-sm px-2 text-text-dark"
-              />
+          {/* Suggestions */}
+          <div className="px-6 py-4 flex flex-wrap gap-2 border-t border-border-soft bg-white shrink-0">
+            {CHAT_FLOW[currentNode].suggestions.map((option) => (
               <button
-                type="submit"
-                disabled={!input.trim()}
-                className="p-2.5 bg-primary text-white rounded-lg disabled:opacity-20 transition-all"
+                key={option}
+                onClick={() => handleAction(option)}
+                className="bg-primary/5 hover:bg-primary border border-primary/20 hover:border-primary px-4 py-2 rounded-full text-[13px] font-bold text-primary hover:text-white transition-all active:scale-95 flex items-center gap-2 group"
               >
-                <Send size={18} />
+                {option.includes('Book') && <Calendar size={14} />}
+                {option.includes('Back') && <RotateCcw size={14} />}
+                {option.includes('Store') && <Store size={14} />}
+                {option.includes('Products') && <ShoppingBag size={14} />}
+                {option.includes('Vaccination') && <Syringe size={14} />}
+                {option.includes('Skin') && <Thermometer size={14} />}
+                {option.includes('Diagnosis') && <Activity size={14} />}
+                {option === 'Yes' && <Stethoscope size={14} />}
+                {option}
               </button>
-            </form>
+            ))}
           </div>
         </motion.div>
       )}
