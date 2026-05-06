@@ -161,6 +161,7 @@ export default function ChatBot({ isOpen, onClose }) {
           <div 
             ref={scrollRef}
             className="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50/20"
+            data-lenis-prevent="true"
           >
             {messages.map((msg) => (
               <ChatMessage key={msg.id} message={msg.text} isBot={msg.isBot} />
