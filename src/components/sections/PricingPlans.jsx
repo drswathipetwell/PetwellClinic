@@ -1,4 +1,5 @@
 import { Check, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import Button from '@/components/ui/Button';
 
 const pricingPlans = [
@@ -75,6 +76,8 @@ const pricingPlans = [
 ];
 
 export default function PricingPlans({ isPage = false }) {
+  const navigate = useNavigate();
+  
   return (
     <section className={`py-12 lg:py-24 bg-[#FAF9F7] ${isPage ? '!py-8' : ''}`}>
       <div className="container-main px-0 md:px-4">
@@ -155,7 +158,7 @@ export default function PricingPlans({ isPage = false }) {
                 {/* Skewed Button */}
                 <div className="mt-auto">
                   <button
-                    onClick={() => window.location.href = '/book'}
+                    onClick={() => navigate('/book')}
                     className={`w-full py-5 font-black uppercase tracking-[0.3em] text-[10px] relative group overflow-hidden transition-all ${
                       plan.isPopular 
                         ? 'bg-gold text-[#051422] hover:bg-white' 
