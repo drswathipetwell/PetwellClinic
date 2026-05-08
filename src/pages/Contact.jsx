@@ -50,6 +50,7 @@ export default function Contact() {
           name="description"
           content="Visit Petwell Clinic at Sanjay Apartment, Anandbagh, Moula Ali, Secunderabad. Call us to book the best veterinary care and grooming in Hyderabad."
         />
+        <link rel="canonical" href="https://thepetwellclinic.com/contact" />
       </Helmet>
 
       {/* Hero Banner */}

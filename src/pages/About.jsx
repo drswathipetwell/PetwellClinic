@@ -45,6 +45,7 @@ export default function About() {
           name="description"
           content="Meet Dr. Swathi, leading pet doctor at Petwell Clinic in Anandbagh, Malkajgiri. Providing compassionate and expert veterinary care in Secunderabad and Hyderabad."
         />
+        <link rel="canonical" href="https://thepetwellclinic.com/about" />
       </Helmet>
 
       {/* Classic Blue Hero Banner */}

@@ -91,6 +91,7 @@ export default function BookAppointment() {
           name="description"
           content="Schedule a visit with the best pet doctor in Malkajgiri, Anandbagh. Fast online booking for vet consultations, vaccinations, and grooming in Hyderabad."
         />
+        <link rel="canonical" href="https://thepetwellclinic.com/book" />
       </Helmet>
 
       {/* Hero Banner */}

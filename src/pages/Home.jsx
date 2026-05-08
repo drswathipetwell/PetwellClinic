@@ -20,6 +20,7 @@ export default function Home() {
           name="description"
           content="Petwell Clinic is a top-rated vet clinic in Anandbagh, Secunderabad. We offer expert pet care, diagnostics, and grooming in Hyderabad and Malkajgiri area."
         />
+        <link rel="canonical" href="https://thepetwellclinic.com/" />
       </Helmet>
 
       <Hero />

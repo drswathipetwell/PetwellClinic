@@ -21,6 +21,7 @@ export default function Gallery() {
           name="description"
           content="View our gallery of happy pets and state-of-the-art veterinary facilities at Petwell Clinic, located in Anandbagh, Secunderabad."
         />
+        <link rel="canonical" href="https://thepetwellclinic.com/gallery" />
       </Helmet>
 
       {/* Hero Banner */}

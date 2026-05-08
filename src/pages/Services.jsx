@@ -14,6 +14,7 @@ export default function Services() {
           name="description"
           content="Explore top vet services at Petwell Clinic, Secunderabad: diagnostics, vaccinations, surgery, and grooming in Anandbagh, Malkajgiri, Hyderabad."
         />
+        <link rel="canonical" href="https://thepetwellclinic.com/services" />
       </Helmet>
 
       {/* Hero Banner */}

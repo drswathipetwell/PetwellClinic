@@ -11,6 +11,7 @@ export default function Pricing() {
           name="description"
           content="Transparent pricing for veterinary consultations and pet grooming at Petwell Clinic in Anandbagh, Malkajgiri, Hyderabad. Clear plans for every pet."
         />
+        <link rel="canonical" href="https://thepetwellclinic.com/pricing" />
       </Helmet>
 
       <div className="bg-primary pt-20 lg:pt-24">
