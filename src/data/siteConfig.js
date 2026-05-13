@@ -4,6 +4,7 @@ export const navigation = [
   { name: 'Pricing', path: '/pricing' },
   { name: 'About', path: '/about' },
   { name: 'Gallery', path: '/gallery' },
+  { name: 'Contact', path: '/contact' },
 ];
 
 export const clinicInfo = {
