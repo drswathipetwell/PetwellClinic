@@ -36,7 +36,7 @@ export default function Navbar() {
         }`}
     >
       <div className="container-main">
-        <nav className="flex items-center justify-between gap-12 transition-all duration-500 h-16 md:h-20">
+        <nav className="flex items-center justify-between gap-4 lg:gap-6 xl:gap-8 transition-all duration-500 h-16 md:h-20">
           
           {/* BLOCK 1: Logo + Clinic Name (Left-aligned) */}
           <div className="flex items-center justify-start shrink-0">
@@ -56,14 +56,14 @@ export default function Navbar() {
 
           {/* BLOCK 2: Navigation Links (Center-aligned) */}
           <div className="hidden lg:flex flex-1 items-center justify-center">
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-1 xl:gap-3">
               {navigation.map((item) => {
                 const isActive = location.pathname === item.path;
                 return (
                   <Link
                     key={item.path}
                     to={item.path}
-                    className="relative px-5 py-2.5 text-[14px] font-bold transition-all duration-300 group whitespace-nowrap"
+                    className="relative px-3.5 py-2 text-[14px] font-bold transition-all duration-300 group whitespace-nowrap"
                   >
                     <span className={`${isActive ? 'text-white' : 'text-[#051422]/70 group-hover:text-[#051422]'} relative z-10 transition-colors`}>
                       {item.name}
@@ -82,7 +82,7 @@ export default function Navbar() {
           </div>
 
           {/* BLOCK 3: Contact Info + Button (Right-aligned) */}
-          <div className="hidden lg:flex items-center justify-end gap-10 shrink-0">
+          <div className="hidden lg:flex items-center justify-end gap-4 xl:gap-6 shrink-0">
             <a
               href={`tel:${clinicInfo.phone.replace(/\s+/g, '')}`}
               className="flex items-center gap-2 text-[14px] font-black text-[#051422] hover:text-primary transition-all group whitespace-nowrap"
@@ -90,9 +90,9 @@ export default function Navbar() {
               <div className="w-9 h-9 rounded-full bg-[#051422]/5 flex items-center justify-center group-hover:bg-[#051422] group-hover:text-white transition-all">
                 <Phone className="w-4 h-4" />
               </div>
-              <span>{clinicInfo.phone}</span>
+              <span className="hidden xl:inline">{clinicInfo.phone}</span>
             </a>
-            <Button to="/book" className="h-11 px-6 rounded-full shadow-lg hover:shadow-xl transition-all whitespace-nowrap text-[13px] font-black bg-[#051422] text-white hover:scale-105 border-none uppercase tracking-wider">
+            <Button to="/book" className="h-11 px-5 rounded-full shadow-lg hover:shadow-xl transition-all whitespace-nowrap text-[13px] font-black bg-[#051422] text-white hover:scale-105 border-none uppercase tracking-wider">
               Book Appointment
             </Button>
           </div>
